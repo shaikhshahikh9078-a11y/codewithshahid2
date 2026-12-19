@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e8f0fe;
+        }
+
+        .container {
+            width: 400px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: blue;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        #message {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Event Registration Form</h2>
+
+    <form id="eventForm">
+
+        <label>Full Name:</label>
+        <input type="text" id="name"
+               placeholder="Enter your name">
+
+        <label>Email:</label>
+        <input type="email" id="email"
+               placeholder="Enter your email">
+
+        <label>Mobile Number:</label>
+        <input type="text" id="mobile"
+               placeholder="Enter 10 digit mobile number">
+
+        <label>Select Event:</label>
+        <select id="event">
+            <option value="">Select Event</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Seminar">Seminar</option>
+            <option value="Conference">Conference</option>
+        </select>
+
+        <label>Event Date:</label>
+        <input type="date" id="date">
+
+        <button type="submit">Register Now</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+document.getElementById("eventForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let event = document.getElementById("event").value;
+    let date = document.getElementById("date").value;
+    let message = document.getElementById("message");
+
+    if (name === "") {
+        alert("Please enter your name");
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert("Please enter a valid email");
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        alert("Enter valid 10 digit mobile number");
+        return;
+    }
+
+    if (event === "") {
+        alert("Please select an event");
+        return;
+    }
+
+    if (date === "") {
+        alert("Please select event date");
+        return;
+    }
+
+    if (date < new Date().toISOString().split("T")[0]) {
+        alert("Please select a future date");
+        return;
+    }
+
+    message.style.color = "green";
+    message.innerHTML =
+        "Registration Successful!<br>Thank you, " + name;
+
+    document.getElementById("eventForm").reset();
+
+});
+</script>
+
+</body>
+</html>
